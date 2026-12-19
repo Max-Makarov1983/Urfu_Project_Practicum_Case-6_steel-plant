@@ -31,7 +31,7 @@
 ```
 data/Steel_industry_data.csv   исходные данные (относительный путь, без локальных папок)
 app.py, steel_forecast.py        Streamlit-приложение и общий код признаков
-EDA_Case_6.ipynb               ноутбук: EDA -> признаки -> валидация -> модели (с сохранёнными выводами)
+Final_solution_Case_6.ipynb    ноутбук: EDA -> признаки -> валидация -> модели (с сохранёнными выводами)
 requirements.txt               зависимости
 models/hgb_forecast.joblib     сохранённый Pipeline (предобработка + модель), создаётся ноутбуком
 eda_plots/                     графики, сохраняемые ноутбуком
@@ -41,7 +41,7 @@ eda_plots/                     графики, сохраняемые ноутб
 
 ```bash
 pip install -r requirements.txt
-jupyter notebook EDA_Case_6.ipynb      # Restart & Run All, запускать из корня репозитория
+jupyter notebook Final_solution_Case_6.ipynb      # Restart & Run All, запускать из корня репозитория
 ```
 
 ## Приложение (Streamlit)
