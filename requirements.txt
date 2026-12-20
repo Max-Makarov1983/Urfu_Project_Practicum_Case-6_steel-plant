@@ -1,11 +1,8 @@
+# Зависимости приложения (Streamlit). Для ноутбука: pip install -r requirements-notebook.txt
+streamlit
 numpy
 pandas
-scipy
+scikit-learn==1.9.1
 matplotlib
 seaborn
-statsmodels
-scikit-learn>=1.3
-phik
-jupyter
 joblib
-streamlit

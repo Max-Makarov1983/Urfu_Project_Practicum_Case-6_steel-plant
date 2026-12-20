@@ -1,0 +1,9 @@
+# Зависимости ноутбука Final_solution_Case_6.ipynb (включают зависимости приложения)
+-r requirements.txt
+scipy
+statsmodels
+phik
+jupyter
+lightgbm
+xgboost
+catboost

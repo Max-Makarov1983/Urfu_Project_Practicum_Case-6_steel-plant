@@ -32,7 +32,8 @@
 data/Steel_industry_data.csv   исходные данные (относительный путь, без локальных папок)
 app.py, steel_forecast.py        Streamlit-приложение и общий код признаков
 Final_solution_Case_6.ipynb    ноутбук: EDA -> признаки -> валидация -> модели (с сохранёнными выводами)
-requirements.txt               зависимости
+requirements.txt               зависимости приложения (Streamlit, для облака)
+requirements-notebook.txt      зависимости ноутбука (включает requirements.txt)
 models/hgb_forecast.joblib     сохранённый Pipeline (предобработка + модель), создаётся ноутбуком
 eda_plots/                     графики, сохраняемые ноутбуком
 ```
@@ -40,13 +41,14 @@ eda_plots/                     графики, сохраняемые ноутб
 ## Запуск
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-notebook.txt   # ноутбук; для приложения достаточно requirements.txt
 jupyter notebook Final_solution_Case_6.ipynb      # Restart & Run All, запускать из корня репозитория
 ```
 
 ## Приложение (Streamlit)
 
 ```bash
+pip install -r requirements.txt
 streamlit run app.py      # из корня репозитория; нужны models/hgb_forecast.joblib (создаёт ноутбук) и data/
 ```
 
@@ -62,6 +64,7 @@ streamlit run app.py      # из корня репозитория; нужны m
 - **Модели.** Простой baseline: Naive (t-1, t-96, t-672) и LinearRegression / Ridge / Lasso / ElasticNet в `Pipeline`; усложнение — HistGradientBoosting; подбор через `GridSearchCV` / `RandomizedSearchCV`.
 
 - **Дополнительные проверки.** Расширенные признаки (окна, разности, индикаторы режимов), квантильные интервалы прогноза (80 %), блочный бутстреп по суткам для значимости различий моделей, wMAPE и анализ смещения по уровням нагрузки (разделы 10.5–10.7).
+- **Реализации бустинга.** LightGBM, XGBoost, CatBoost и HistGradientBoosting равны по качеству (раздел 10.9), оставлен sklearn-вариант без лишних зависимостей.
 - **Ансамбли.** Среднее HGB + RF и стекинг с неотрицательными весами по времени (раздел 10.8): прирост 1–2 %, меньше разброса по фолдам, пики не исправляют — итоговая модель остаётся одиночной.
 
 Итоговые числа и выводы — в последнем разделе ноутбука.
