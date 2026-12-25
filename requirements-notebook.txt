@@ -1,9 +1,15 @@
 # Зависимости ноутбука Final_solution_Case_6.ipynb (включают зависимости приложения)
+# Версии зафиксированы по окружению, в котором получены сохранённые выводы (числа в тексте сверены с ними).
+# При другой версии scikit-learn/numpy значения могут отличаться в сотых долях.
 -r requirements.txt
-scipy
-statsmodels
-phik
+numpy==2.3.4
+pandas==2.3.3
+scipy==1.18.1
+matplotlib==3.10.7
+seaborn==0.13.2
+statsmodels==0.15.0
+phik==0.12.5
 jupyter
-lightgbm
-xgboost
-catboost
+lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.10
